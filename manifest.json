@@ -1,0 +1,13 @@
+
+{
+  "name": "Risen AI Learning Academy",
+  "short_name": "Risen Academy",
+  "description": "The Risen High School AI Learning Academy",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f5",
+  "theme_color": "#176b55",
+  "orientation": "portrait",
+  "icons": []
+}
