@@ -4,14 +4,11 @@ const $ = id => document.getElementById(id);
 const classSelect = $("classSelect");
 const groupSelect = $("groupSelect");
 const subjectSelect = $("subjectSelect");
-const languageSelect = $("languageSelect");
 const chatBox = $("chatBox");
 const questionInput = $("questionInput");
 const statusText = $("status");
 
 let lastAnswer = "";
-let lastUrdu = "";
-let lastEnglish = "";
 
 function updateSubjects() {
   const grade = classSelect.value;
@@ -42,21 +39,13 @@ function updateBookList() {
   });
 }
 
-function addMessage(text, type, language = "") {
+function addMessage(text, type) {
   const message = document.createElement("div");
 
-  message.className = "message " + type +
-    (language ? " " + language : "");
-
+  message.className = "message " + type;
   message.textContent = text;
-
-  if (language === "english") {
-    message.dir = "ltr";
-    message.style.textAlign = "left";
-  } else {
-    message.dir = "rtl";
-    message.style.textAlign = "right";
-  }
+  message.dir = "rtl";
+  message.style.textAlign = "right";
 
   chatBox.appendChild(message);
   chatBox.scrollTop = chatBox.scrollHeight;
@@ -68,80 +57,52 @@ function getApiKey() {
 
 function getModel() {
   return localStorage.getItem("risen_gemini_model") ||
-    "gemini-3.5-flash-lite";
+    "gemini-2.5-flash";
 }
 
-
 function makePrompt(question) {
-  const grade = classSelect.value;
-  const group = groupSelect.value;
-  const subject = subjectSelect.value;
-
   return `
-آپ The Risen High School کے ایک ماہر اردو میڈیم استاد ہیں۔
+آپ The Risen High School کے ایک ماہر اور قابل اردو میڈیم استاد ہیں۔
 
-طالب علم کی جماعت: ${grade}
-گروپ: ${group}
-مضمون: ${subject}
+طالب علم کی جماعت: ${classSelect.value}
+گروپ: ${groupSelect.value}
+مضمون: ${subjectSelect.value}
 
-طالب علم کے سوال کا جواب صرف صاف، آسان اور مکمل اردو زبان میں دیں۔
+انتہائی ضروری ہدایات:
 
-ضروری ہدایات:
-1. جواب مکمل اردو میں لکھیں۔
-2. انگریزی جملے بالکل استعمال نہ کریں۔
-3. انگریزی عنوانات نہ لکھیں۔
-4. تمام وضاحت اردو میں کریں۔
-5. مشکل اصطلاحات کی وضاحت بھی اردو میں کریں۔
-6. ریاضی کے سوالات مکمل طریقہ حل کے ساتھ سمجھائیں۔
-7. سائنس کے سوالات آسان اردو میں مثالوں کے ساتھ سمجھائیں۔
-8. جواب میں مناسب عنوانات اور الگ پیراگراف رکھیں۔
-9. غیر ضروری انگریزی الفاظ شامل نہ کریں۔
-10. طالب علم کی جماعت کے مطابق جواب دیں۔
+1۔ جواب صرف اردو زبان میں لکھیں۔
+2۔ انگریزی زبان میں کوئی جملہ یا پیراگراف نہ لکھیں۔
+3۔ انگریزی ترجمہ بالکل نہ دیں۔
+4۔ جواب مکمل طور پر اردو رسم الخط میں ہو۔
+5۔ انگریزی حروف اور انگریزی عنوانات استعمال نہ کریں۔
+6۔ مشکل بات کو آسان اردو میں سمجھائیں۔
+7۔ سوال کا جواب تفصیل اور ترتیب سے دیں۔
+8۔ مناسب اردو عنوانات اور الگ پیراگراف استعمال کریں۔
+9۔ ریاضی کے سوالات مکمل طریقہ حل کے ساتھ سمجھائیں۔
+10۔ سائنس کے سوالات مثالوں کے ساتھ آسان اردو میں سمجھائیں۔
+11۔ اگر سوال میں کوئی انگریزی اصطلاح ضروری ہو تو اس کا اردو مطلب بیان کریں۔
+12۔ غیر مصدقہ کتابی حوالہ یا صفحہ نمبر نہ بنائیں۔
+13۔ جواب جماعت کے تعلیمی معیار کے مطابق دیں۔
 
-صرف اردو میں جواب دیں۔
+صرف اردو میں جواب دیں۔ کسی صورت انگریزی میں جواب نہ دیں۔
 
 طالب علم کا سوال:
 ${question}
 `;
 }
 
-function extractSections(text) {
-  const urduMatch = text.match(/\[URDU\]([\s\S]*?)\[\/URDU\]/i);
-  const englishMatch = text.match(/\[ENGLISH\]([\s\S]*?)\[\/ENGLISH\]/i);
-
-  if (urduMatch || englishMatch) {
-    return {
-      urdu: urduMatch ? urduMatch[1].trim() : "",
-      english: englishMatch ? englishMatch[1].trim() : ""
-    };
-  }
-
-  return {
-    urdu: text.trim(),
-    english: ""
-  };
-}
-
-function cleanText(text) {
-  return text
-    .replace(/\*\*/g, "")
-    .replace(/^\s*#{1,6}\s*/gm, "")
-    .replace(/\[URDU\]|\[\/URDU\]|\[ENGLISH\]|\[\/ENGLISH\]/gi, "")
-    .trim();
-}
-
 async function sendQuestion() {
   const question = questionInput.value.trim();
 
   if (!question) {
-    statusText.textContent = "براہ کرم اپنا سوال لکھیں یا بولیں۔";
+    statusText.textContent = "براہ کرم پہلے اپنا سوال لکھیں یا بولیں۔";
     return;
   }
 
   const apiKey = getApiKey();
 
   if (!apiKey) {
-    statusText.textContent = "Settings میں API Key درج کریں۔";
+    statusText.textContent = "پہلے سیٹنگز میں اے پی آئی کی درج کریں۔";
     $("settingsModal").classList.remove("hidden");
     return;
   }
@@ -149,7 +110,7 @@ async function sendQuestion() {
   addMessage(question, "user");
   questionInput.value = "";
 
-  statusText.textContent = "AI ٹیچر جواب تیار کر رہا ہے...";
+  statusText.textContent = "استاد جواب تیار کر رہا ہے...";
   $("sendBtn").disabled = true;
 
   try {
@@ -171,8 +132,8 @@ async function sendQuestion() {
           }]
         }],
         generationConfig: {
-          maxOutputTokens: 3000,
-          temperature: 0.3
+          temperature: 0.3,
+          maxOutputTokens: 3000
         }
       })
     });
@@ -181,49 +142,33 @@ async function sendQuestion() {
 
     if (!response.ok) {
       throw new Error(
-        data.error?.message || "Gemini API سے جواب موصول نہیں ہوا۔"
+        data.error?.message || "جواب حاصل نہیں ہوسکا۔"
       );
     }
 
-    const rawAnswer = data.candidates?.[0]?.content?.parts
+    let answer = data.candidates?.[0]?.content?.parts
       ?.map(part => part.text || "")
       .join("\n")
       .trim();
 
-    if (!rawAnswer) {
-      throw new Error("AI نے خالی جواب دیا۔");
+    if (!answer) {
+      throw new Error("استاد کی طرف سے جواب موصول نہیں ہوا۔");
     }
 
-    const sections = extractSections(rawAnswer);
+    // انگریزی عنوانات اور غیر ضروری مارک ڈاؤن ہٹانا
+    answer = answer
+      .replace(/\*\*/g, "")
+      .replace(/^#{1,6}\s*/gm, "")
+      .replace(/\[URDU\]|\[\/URDU\]|\[ENGLISH\]|\[\/ENGLISH\]/gi, "")
+      .trim();
 
-    lastUrdu = cleanText(sections.urdu);
-    lastEnglish = cleanText(sections.english);
+    lastAnswer = answer;
 
-    if (languageSelect.value === "both") {
-      if (lastUrdu) {
-        addMessage("اردو جواب\n\n" + lastUrdu, "ai", "urdu");
-      }
+    addMessage(answer, "ai");
 
-      if (lastEnglish) {
-        addMessage("English Explanation\n\n" + lastEnglish, "ai", "english");
-      }
+    statusText.textContent = "جواب مکمل ہوگیا۔";
 
-      if (!lastEnglish && !lastUrdu) {
-        addMessage(cleanText(rawAnswer), "ai", "urdu");
-      }
-    } else {
-      lastUrdu = cleanText(rawAnswer);
-      lastEnglish = "";
-
-      addMessage(lastUrdu, "ai",
-        languageSelect.value === "en" ? "english" : "urdu");
-    }
-
-    lastAnswer = [lastUrdu, lastEnglish].filter(Boolean).join("\n\n");
-
-    statusText.textContent = "جواب مکمل ہوگیا۔ اب آواز میں سنایا جا رہا ہے۔";
-
-    // جواب آنے کے بعد خودکار آواز
+    // جواب خودکار سنائیں
     speakAnswer();
 
   } catch (error) {
@@ -233,8 +178,10 @@ async function sendQuestion() {
   }
 }
 
+// سوال بھیجنے کا بٹن
 $("sendBtn").addEventListener("click", sendQuestion);
 
+// انٹر دبانے سے سوال بھیجیں
 questionInput.addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
@@ -242,14 +189,15 @@ questionInput.addEventListener("keydown", event => {
   }
 });
 
-// مائیک سے سوال
+// مائیک سے اردو سوال
 $("micBtn").addEventListener("click", () => {
   const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
     statusText.textContent =
-      "Voice Input کے لیے Chrome براؤزر استعمال کریں۔";
+      "مائیک کے لیے کروم براؤزر استعمال کریں۔";
     return;
   }
 
@@ -259,139 +207,138 @@ $("micBtn").addEventListener("click", () => {
   recognition.interimResults = false;
   recognition.continuous = false;
 
-  statusText.textContent = "اب اپنا سوال بولیں۔";
+  statusText.textContent = "اب اردو میں اپنا سوال بولیں۔";
 
   recognition.onresult = event => {
-    questionInput.value = event.results[0][0].transcript;
+    questionInput.value =
+      event.results[0][0].transcript;
+
     statusText.textContent =
-      "سوال لکھ دیا گیا ہے۔ اب سوال بھیجیں دبائیں۔";
+      "آپ کا سوال لکھ دیا گیا ہے۔ اب بھیجیں دبائیں۔";
   };
 
   recognition.onerror = event => {
-    statusText.textContent = "مائیک کی خرابی: " + event.error;
+    statusText.textContent =
+      "مائیک میں مسئلہ: " + event.error;
   };
 
   recognition.start();
 });
 
-// اردو اور English کے لیے آواز کا انتخاب
-function getVoice(language) {
+// اردو آواز تلاش کریں
+function getUrduVoice() {
   const voices = speechSynthesis.getVoices();
 
-  if (language === "ur") {
-    return voices.find(v => v.lang.toLowerCase() === "ur-pk") ||
-      voices.find(v => v.lang.toLowerCase().startsWith("ur")) ||
-      null;
-  }
-
-  return voices.find(v => v.lang.toLowerCase() === "en-us") ||
-    voices.find(v => v.lang.toLowerCase().startsWith("en")) ||
-    null;
+  return voices.find(voice =>
+    voice.lang.toLowerCase() === "ur-pk"
+  ) || voices.find(voice =>
+    voice.lang.toLowerCase().startsWith("ur")
+  ) || null;
 }
 
-function speakPart(text, language) {
-  return new Promise(resolve => {
-    if (!text.trim()) {
-      resolve();
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    utterance.lang = language === "ur" ? "ur-PK" : "en-US";
-    utterance.rate = 0.85;
-
-    const voice = getVoice(language);
-
-    if (voice) {
-      utterance.voice = voice;
-    }
-
-    utterance.onend = resolve;
-    utterance.onerror = resolve;
-
-    speechSynthesis.speak(utterance);
-  });
-}
-
-async function speakAnswer() {
+// جواب اردو میں سنائیں
+function speakAnswer() {
   if (!lastAnswer) {
-    statusText.textContent = "سننے کے لیے جواب موجود نہیں۔";
+    statusText.textContent =
+      "سننے کے لیے کوئی جواب موجود نہیں۔";
     return;
   }
 
   if (!("speechSynthesis" in window)) {
     statusText.textContent =
-      "آپ کے براؤزر میں آواز سنانے کی سہولت دستیاب نہیں۔";
+      "آپ کے براؤزر میں آواز کی سہولت دستیاب نہیں۔";
     return;
   }
 
   speechSynthesis.cancel();
 
-  try {
-    if (lastUrdu) {
-      await speakPart(lastUrdu, "ur");
-    }
+  const utterance =
+    new SpeechSynthesisUtterance(lastAnswer);
 
-    if (lastEnglish) {
-      await speakPart(lastEnglish, "en");
-    }
+  utterance.lang = "ur-PK";
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
 
-    statusText.textContent = "آواز مکمل ہوگئی۔";
-  } catch (error) {
-    statusText.textContent = "آواز چلانے میں مسئلہ پیش آیا۔";
+  const voice = getUrduVoice();
+
+  if (voice) {
+    utterance.voice = voice;
   }
+
+  utterance.onend = () => {
+    statusText.textContent = "آواز مکمل ہوگئی۔";
+  };
+
+  utterance.onerror = () => {
+    statusText.textContent =
+      "آواز نہیں چل سکی۔ فون کی اردو آواز کی سیٹنگ چیک کریں۔";
+  };
+
+  speechSynthesis.speak(utterance);
 }
 
+// جواب دوبارہ سننے کا بٹن
 $("speakBtn").addEventListener("click", speakAnswer);
 
-// Settings
+// سیٹنگز کھولیں
 $("settingsBtn").addEventListener("click", () => {
   $("apiKeyInput").value = getApiKey();
   $("modelInput").value = getModel();
+
   $("settingsModal").classList.remove("hidden");
 });
 
+// سیٹنگز بند کریں
 $("closeSettings").addEventListener("click", () => {
   $("settingsModal").classList.add("hidden");
 });
 
+// سیٹنگز محفوظ کریں
 $("saveSettings").addEventListener("click", () => {
   const key = $("apiKeyInput").value.trim();
   const model = $("modelInput").value.trim();
 
   if (!key) {
-    alert("API Key درج کریں۔");
+    alert("اے پی آئی کی درج کریں۔");
     return;
   }
 
   localStorage.setItem("risen_gemini_key", key);
+
   localStorage.setItem(
     "risen_gemini_model",
-    model || "gemini-3.5-flash-lite"
+    model || "gemini-2.5-flash"
   );
 
   $("settingsModal").classList.add("hidden");
-  statusText.textContent = "Settings محفوظ ہوگئیں۔";
+
+  statusText.textContent =
+    "سیٹنگز محفوظ ہوگئیں۔";
 });
 
+// اے پی آئی کی ختم کریں
 $("clearKey").addEventListener("click", () => {
   localStorage.removeItem("risen_gemini_key");
   localStorage.removeItem("risen_gemini_model");
 
   $("apiKeyInput").value = "";
-  alert("API Key اس براؤزر سے ختم ہوگئی۔");
+
+  alert("اے پی آئی کی ختم کردی گئی ہے۔");
 });
 
+// جماعت اور گروپ تبدیل ہونے پر مضامین اپ ڈیٹ کریں
 classSelect.addEventListener("change", updateSubjects);
 groupSelect.addEventListener("change", updateSubjects);
 subjectSelect.addEventListener("change", updateBookList);
 
+// ابتدائی مضامین
 updateSubjects();
 
+// آف لائن ایپ
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
+    navigator.serviceWorker
+      .register("./service-worker.js")
       .catch(error => console.log(error));
   });
 }
