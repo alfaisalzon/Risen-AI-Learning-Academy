@@ -1,119 +1,360 @@
 
 @font-face {
-  font-family: Jameel;
-  src: url("https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff");
+  font-family: "Jameel";
+  src: url("https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff") format("woff");
+  font-display: swap;
 }
-* { box-sizing: border-box; }
+
+:root {
+  --green: #176b55;
+  --dark-green: #10513f;
+  --light-green: #eaf5f0;
+  --text: #20332d;
+  --border: #dce9e3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #f2f7f5;
-  color: #18352d;
-  font-family: Jameel, Arial, sans-serif;
+  background: #f3f7f5;
+  color: var(--text);
+  font-family: "Jameel", serif;
+  font-size: 18px;
+  line-height: 1.8;
 }
-.header {
-  background: #176b55;
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.top-header {
+  background: var(--green);
   color: white;
-  padding: 15px 5%;
+  padding: 14px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-.brand { display: flex; align-items: center; gap: 12px; }
-.logo {
-  width: 48px; height: 48px; border-radius: 50%;
-  background: white; color: #176b55;
-  display: grid; place-items: center;
-  font: bold 30px Arial;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-h1 { font-size: 20px; margin: 0; }
-.brand p { margin: 2px 0 0; font-size: 13px; }
-button, select, input, textarea { font: inherit; }
-button { cursor: pointer; border: 0; border-radius: 9px; padding: 10px 15px; }
-.settings-btn { background: white; color: #176b55; }
-main { width: min(950px, 94%); margin: 20px auto; }
-.welcome, .selectors, .teacher, .books-section, .notice {
-  background: white; padding: 18px; border-radius: 14px;
-  margin-bottom: 17px; box-shadow: 0 3px 12px #18352d0c;
+
+.brand-icon {
+  font-size: 38px;
 }
-.welcome { background: #e1f2eb; }
-h2 { margin: 0 0 8px; color: #176b55; }
-.welcome p, .teacher-heading p, .books-section p { margin: 0; }
-.selectors {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+
+.brand h1 {
+  font-size: 22px;
+  margin: 0;
+  line-height: 1.5;
 }
-label { display: flex; flex-direction: column; gap: 6px; }
-select, input, textarea {
-  width: 100%; border: 1px solid #cbdcd5; border-radius: 9px;
-  padding: 11px; background: white; color: #18352d;
+
+.brand p {
+  margin: 0;
+  font-size: 15px;
 }
-.teacher-heading { display: flex; justify-content: space-between; gap: 10px; }
-.online { color: #176b55; font-size: 13px; }
-.chat-box {
-  height: 300px; overflow-y: auto; background: #f4f8f6;
-  border: 1px solid #e0ebe5; border-radius: 10px;
-  margin: 14px 0; padding: 12px;
+
+.settings-button {
+  border: 1px solid rgba(255,255,255,.5);
+  background: rgba(255,255,255,.12);
+  color: white;
+  border-radius: 10px;
+  padding: 7px 14px;
 }
-.message {
-  padding: 12px; border-radius: 12px; margin: 8px 0;
-  max-width: 92%; white-space: pre-wrap; line-height: 1.9;
+
+.container {
+  width: min(900px, 94%);
+  margin: 22px auto;
 }
-.ai { background: #e1f2eb; margin-left: auto; }
-.user { background: #dce9fa; margin-right: auto; }
-textarea { min-height: 95px; resize: vertical; }
-.chat-actions { display: flex; gap: 9px; margin-top: 10px; }
-.primary { background: #176b55; color: white; }
-.secondary { background: #e5f0eb; color: #176b55; }
-.full { width: 100%; margin-top: 9px; }
-.status { color: #176b55; font-size: 14px; }
-.book-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+
+.welcome-card,
+.selection-card,
+.teacher-card,
+.info-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.035);
+}
+
+.welcome-card {
+  background: var(--light-green);
+  border-color: #c9e5d8;
+}
+
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: bold;
+}
+
+select,
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbdad2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(23,107,85,.1);
+}
+
+.book-list-area {
+  background: #f6faf8;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 18px;
+}
+
 .book-item {
-  border: 1px solid #dce9e2; border-radius: 10px;
-  padding: 12px; background: #f9fcfa;
-}
-.notice { background: #fff8df; }
-footer { text-align: center; padding: 20px; color: #64776f; }
-.modal {
-  position: fixed; inset: 0; background: #0008;
-  display: grid; place-items: center; padding: 15px; z-index: 5;
-}
-.hidden { display: none; }
-.modal-content {
-  background: white; width: min(430px, 100%);
-  padding: 22px; border-radius: 14px; position: relative;
-}
-.modal-content label { margin: 13px 0; }
-.close { position: absolute; top: 10px; left: 10px; background: #eee; }
-.small-note { font-size: 13px; color: #667; line-height: 1.7; }
-@media(max-width:600px) {
-  .selectors, .book-list { grid-template-columns: 1fr; }
-  .header { align-items: flex-start; }
-  h1 { font-size: 16px; }
-  .chat-actions { flex-direction: column; }
-  .teacher-heading { flex-direction: column; }
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
 }
 
-.message.ai.urdu {
-  direction: rtl;
-  text-align: right;
-  font-family: Jameel, serif;
-  line-height: 2.1;
-  margin-left: auto;
-  margin-right: 0;
+.teacher-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.message.ai.english {
-  direction: ltr;
-  text-align: left;
-  font-family: Arial, sans-serif;
-  line-height: 1.8;
-  margin-left: 0;
-  margin-right: auto;
-  background: #edf3ff;
+.teacher-avatar {
+  font-size: 38px;
+  background: var(--light-green);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
 }
 
-.message.ai {
+.teacher-heading h2 {
+  margin: 0;
+}
+
+.teacher-heading p {
+  margin: 0;
+  color: #64776e;
+  font-size: 15px;
+}
+
+.chat-box {
+  min-height: 180px;
+  max-height: 440px;
+  overflow-y: auto;
+  background: #f7faf8;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 16px 0;
+}
+
+.message {
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+.message.ai {
+  background: #eaf5f0;
+  border: 1px solid #d5e9df;
+  text-align: right;
+  direction: rtl;
+}
+
+.message.user {
+  background: #e9efff;
+  border: 1px solid #d8e1fa;
+  text-align: right;
+  direction: rtl;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.9;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.primary-button,
+.secondary-button,
+.speak-button,
+.danger-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 16px;
+}
+
+.primary-button {
+  background: var(--green);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--dark-green);
+}
+
+.secondary-button {
+  background: #e5eee9;
+  color: var(--dark-green);
+}
+
+.speak-button {
+  background: #e8f2ff;
+  color: #174d80;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.danger-button {
+  background: #b83232;
+  color: white;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.status-text {
+  margin: 12px 0 0;
+  color: var(--green);
+  font-size: 15px;
+}
+
+.info-card {
+  background: #fffdf5;
+}
+
+footer {
+  background: var(--dark-green);
+  color: white;
+  text-align: center;
+  padding: 18px;
+  font-size: 15px;
+}
+
+footer p {
+  margin: 2px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  width: min(460px, 100%);
+  border-radius: 16px;
+  padding: 22px;
+  position: relative;
+}
+
+.close-button {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  border: 0;
+  background: #f0f0f0;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+.full-button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.settings-note {
+  font-size: 14px;
+  color: #6a746f;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+
+  .top-header {
+    padding: 12px;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .container {
+    width: 94%;
+    margin: 14px auto;
+  }
+
+  .welcome-card,
+  .selection-card,
+  .teacher-card,
+  .info-card {
+    padding: 14px;
+  }
+
+  .action-buttons button {
+    flex: 1;
+  }
+}
