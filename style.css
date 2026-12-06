@@ -92,3 +92,28 @@ footer { text-align: center; padding: 20px; color: #64776f; }
   .chat-actions { flex-direction: column; }
   .teacher-heading { flex-direction: column; }
 }
+
+.message.ai.urdu {
+  direction: rtl;
+  text-align: right;
+  font-family: Jameel, serif;
+  line-height: 2.1;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.message.ai.english {
+  direction: ltr;
+  text-align: left;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+  margin-left: 0;
+  margin-right: auto;
+  background: #edf3ff;
+}
+
+.message.ai {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
