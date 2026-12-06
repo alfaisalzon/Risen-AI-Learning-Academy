@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b55">
+  <title>Risen AI Learning Academy</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <div class="logo">R</div>
+    <div>
+      <h1>Risen AI Learning Academy</h1>
+      <p>The Risen High School</p>
+    </div>
+  </div>
+  <button id="settingsBtn" class="settings-btn">⚙ Settings</button>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>خوش آمدید!</h2>
+    <p>اپنا مضمون منتخب کریں اور AI ٹیچر سے سوال پوچھیں۔</p>
+  </section>
+
+  <section class="selectors">
+    <label>جماعت منتخب کریں
+      <select id="classSelect">
+        <option value="9">9th Class</option>
+        <option value="10">10th Class</option>
+        <option value="11">11th Class</option>
+        <option value="12">12th Class</option>
+      </select>
+    </label>
+
+    <label>گروپ منتخب کریں
+      <select id="groupSelect">
+        <option value="Science">Science</option>
+        <option value="Arts">Arts / Humanities</option>
+        <option value="ICS">ICS</option>
+        <option value="Commerce">Commerce</option>
+      </select>
+    </label>
+
+    <label>مضمون منتخب کریں
+      <select id="subjectSelect"></select>
+    </label>
+
+    <label>جواب کی زبان
+      <select id="languageSelect">
+        <option value="both">اردو + English</option>
+        <option value="ur">صرف اردو</option>
+        <option value="en">صرف English</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="teacher">
+    <div class="teacher-heading">
+      <div>
+        <h2>🤖 AI ٹیچر</h2>
+        <p>اپنا سوال لکھیں یا مائیک سے بولیں۔</p>
+      </div>
+      <span class="online">AI Teacher</span>
+    </div>
+
+    <div id="chatBox" class="chat-box">
+      <div class="message ai">
+        السلام علیکم! میں آپ کا AI ٹیچر ہوں۔ اپنا مضمون منتخب کرکے سوال پوچھیں۔
+      </div>
+    </div>
+
+    <textarea id="questionInput" placeholder="اپنا سوال یہاں لکھیں..."></textarea>
+
+    <div class="chat-actions">
+      <button id="micBtn" class="secondary">🎙 بول کر سوال کریں</button>
+      <button id="sendBtn" class="primary">سوال بھیجیں ➤</button>
+    </div>
+    <button id="speakBtn" class="secondary full">🔊 آخری جواب سنیں</button>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section class="books-section">
+    <h2>📚 کتابیں اور مضامین</h2>
+    <p>منتخب جماعت اور گروپ کے مضامین یہاں دکھائے جائیں گے۔</p>
+    <div id="bookList" class="book-list"></div>
+  </section>
+
+  <section class="notice">
+    <b>نوٹ:</b> AI کے جوابات تعلیمی مدد کے لیے ہیں۔ امتحانی تیاری کے لیے اپنے بورڈ کی اصل کتاب سے بھی تصدیق کریں۔
+  </section>
+</main>
+
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-content">
+    <button id="closeSettings" class="close">✕</button>
+    <h2>AI Settings</h2>
+    <label>Gemini API Key
+      <input id="apiKeyInput" type="password" placeholder="اپنی API Key درج کریں">
+    </label>
+    <label>AI Model
+      <input id="modelInput" value="gemini-2.5-flash">
+    </label>
+    <p class="small-note">Key صرف اسی براؤزر میں محفوظ ہوگی۔ یہ مکمل طور پر محفوظ طریقہ نہیں؛ مشترکہ یا عوامی ڈیوائس پر Key محفوظ نہ کریں۔</p>
+    <button id="saveSettings" class="primary full">محفوظ کریں</button>
+    <button id="clearKey" class="secondary full">API Key ختم کریں</button>
+  </div>
+</div>
+
+<footer>
+  <p>© The Risen High School | Risen AI Learning Academy</p>
+</footer>
+
+<script src="books.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
