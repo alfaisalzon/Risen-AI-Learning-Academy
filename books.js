@@ -1,27 +1,162 @@
 
 window.RISEN_BOOKS = {
   "9": {
-    Science: ["English", "Urdu", "Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "Islamiat", "Pakistan Studies"],
-    Arts: ["English", "Urdu", "General Mathematics", "General Science", "Islamiat", "Pakistan Studies", "Education", "Civics", "Geography", "History"],
-    ICS: ["English", "Urdu", "Mathematics", "Physics", "Computer Science", "Islamiat", "Pakistan Studies"],
-    Commerce: ["English", "Urdu", "General Mathematics", "General Science", "Islamiat", "Pakistan Studies", "Commerce"]
+    science: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "طبیعیات",
+      "کیمیا",
+      "حیاتیات",
+      "کمپیوٹر سائنس",
+      "اسلامیات",
+      "مطالعہ پاکستان"
+    ],
+    arts: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "جنرل سائنس",
+      "اسلامیات",
+      "مطالعہ پاکستان",
+      "تعلیم",
+      "جغرافیہ",
+      "شہریات"
+    ],
+    ics: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "کمپیوٹر سائنس",
+      "طبیعیات",
+      "اسلامیات",
+      "مطالعہ پاکستان"
+    ],
+    commerce: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "تجارت کے اصول",
+      "اکاؤنٹنگ",
+      "اسلامیات",
+      "مطالعہ پاکستان"
+    ]
   },
+
   "10": {
-    Science: ["English", "Urdu", "Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "Islamiat", "Pakistan Studies"],
-    Arts: ["English", "Urdu", "General Mathematics", "General Science", "Islamiat", "Pakistan Studies", "Education", "Civics", "Geography", "History"],
-    ICS: ["English", "Urdu", "Mathematics", "Physics", "Computer Science", "Islamiat", "Pakistan Studies"],
-    Commerce: ["English", "Urdu", "General Mathematics", "General Science", "Islamiat", "Pakistan Studies", "Commerce"]
+    science: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "طبیعیات",
+      "کیمیا",
+      "حیاتیات",
+      "کمپیوٹر سائنس",
+      "اسلامیات",
+      "مطالعہ پاکستان"
+    ],
+    arts: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "جنرل سائنس",
+      "اسلامیات",
+      "مطالعہ پاکستان",
+      "تعلیم",
+      "جغرافیہ",
+      "شہریات"
+    ],
+    ics: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "کمپیوٹر سائنس",
+      "طبیعیات",
+      "اسلامیات",
+      "مطالعہ پاکستان"
+    ],
+    commerce: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "تجارت کے اصول",
+      "اکاؤنٹنگ",
+      "اسلامیات",
+      "مطالعہ پاکستان"
+    ]
   },
+
   "11": {
-    Science: ["English", "Urdu", "Physics", "Chemistry", "Biology", "Mathematics", "Islamiat"],
-    Arts: ["English", "Urdu", "Education", "Civics", "Economics", "Statistics", "Islamic Studies", "Psychology"],
-    ICS: ["English", "Urdu", "Mathematics", "Physics", "Computer Science", "Islamiat"],
-    Commerce: ["English", "Urdu", "Principles of Accounting", "Principles of Economics", "Principles of Commerce", "Business Mathematics", "Islamiat"]
+    science: [
+      "اردو",
+      "انگریزی",
+      "طبیعیات",
+      "کیمیا",
+      "حیاتیات",
+      "ریاضی",
+      "اسلامیات"
+    ],
+    arts: [
+      "اردو",
+      "انگریزی",
+      "تعلیم",
+      "شہریات",
+      "عمرانیات",
+      "نفسیات",
+      "اسلامیات"
+    ],
+    ics: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "کمپیوٹر سائنس",
+      "طبیعیات",
+      "اسلامیات"
+    ],
+    commerce: [
+      "اردو",
+      "انگریزی",
+      "اکاؤنٹنگ",
+      "تجارت",
+      "معاشیات",
+      "اسلامیات"
+    ]
   },
+
   "12": {
-    Science: ["English", "Urdu", "Physics", "Chemistry", "Biology", "Mathematics", "Pakistan Studies"],
-    Arts: ["English", "Urdu", "Education", "Civics", "Economics", "Statistics", "Islamic Studies", "Psychology"],
-    ICS: ["English", "Urdu", "Mathematics", "Physics", "Computer Science", "Pakistan Studies"],
-    Commerce: ["English", "Urdu", "Principles of Accounting", "Principles of Economics", "Principles of Commerce", "Business Statistics", "Pakistan Studies"]
+    science: [
+      "اردو",
+      "انگریزی",
+      "طبیعیات",
+      "کیمیا",
+      "حیاتیات",
+      "ریاضی",
+      "مطالعہ پاکستان"
+    ],
+    arts: [
+      "اردو",
+      "انگریزی",
+      "تعلیم",
+      "شہریات",
+      "عمرانیات",
+      "نفسیات",
+      "مطالعہ پاکستان"
+    ],
+    ics: [
+      "اردو",
+      "انگریزی",
+      "ریاضی",
+      "کمپیوٹر سائنس",
+      "طبیعیات",
+      "مطالعہ پاکستان"
+    ],
+    commerce: [
+      "اردو",
+      "انگریزی",
+      "اکاؤنٹنگ",
+      "تجارت",
+      "معاشیات",
+      "مطالعہ پاکستان"
+    ]
   }
 };
