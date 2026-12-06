@@ -3,117 +3,141 @@
 <html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#176b55">
+  <meta name="description" content="Risen AI Learning Academy - اردو میڈیم تعلیمی معاون">
   <title>Risen AI Learning Academy</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-<header class="header">
+
+<header class="top-header">
   <div class="brand">
-    <div class="logo">R</div>
+    <div class="brand-icon">📚</div>
     <div>
       <h1>Risen AI Learning Academy</h1>
       <p>The Risen High School</p>
     </div>
   </div>
-  <button id="settingsBtn" class="settings-btn">⚙ Settings</button>
+  <button id="settingsBtn" class="settings-button">⚙️ سیٹنگز</button>
 </header>
 
-<main>
-  <section class="welcome">
+<main class="container">
+
+  <section class="welcome-card">
     <h2>خوش آمدید!</h2>
-    <p>اپنا مضمون منتخب کریں اور AI ٹیچر سے سوال پوچھیں۔</p>
+    <p>اپنے مضمون کا انتخاب کریں اور اردو میں اے آئی استاد سے سوال پوچھیں۔</p>
   </section>
 
-  <section class="selectors">
-    <label>جماعت منتخب کریں
-      <select id="classSelect">
-        <option value="9">9th Class</option>
-        <option value="10">10th Class</option>
-        <option value="11">11th Class</option>
-        <option value="12">12th Class</option>
-      </select>
-    </label>
+  <section class="selection-card">
+    <h2>اپنی جماعت منتخب کریں</h2>
 
-    <label>گروپ منتخب کریں
-      <select id="groupSelect">
-        <option value="Science">Science</option>
-        <option value="Arts">Arts / Humanities</option>
-        <option value="ICS">ICS</option>
-        <option value="Commerce">Commerce</option>
-      </select>
-    </label>
+    <label for="classSelect">جماعت</label>
+    <select id="classSelect">
+      <option value="9">نویں جماعت</option>
+      <option value="10">دسویں جماعت</option>
+      <option value="11">گیارہویں جماعت</option>
+      <option value="12">بارہویں جماعت</option>
+    </select>
 
-    <label>مضمون منتخب کریں
-      <select id="subjectSelect"></select>
-    </label>
+    <label for="groupSelect">گروپ</label>
+    <select id="groupSelect">
+      <option value="science">سائنس</option>
+      <option value="arts">آرٹس</option>
+      <option value="ics">آئی سی ایس</option>
+      <option value="commerce">کامرس</option>
+    </select>
 
-    <label>جواب کی زبان
-      <select id="languageSelect">
-        <option value="both">اردو + English</option>
-        <option value="ur">صرف اردو</option>
-        <option value="en">صرف English</option>
-      </select>
-    </label>
+    <label for="subjectSelect">مضمون</label>
+    <select id="subjectSelect"></select>
+
+    <div class="book-list-area">
+      <h3>مضامین کی فہرست</h3>
+      <div id="bookList"></div>
+    </div>
   </section>
 
-  <section class="teacher">
+  <section class="teacher-card">
     <div class="teacher-heading">
+      <div class="teacher-avatar">👨‍🏫</div>
       <div>
-        <h2>🤖 AI ٹیچر</h2>
-        <p>اپنا سوال لکھیں یا مائیک سے بولیں۔</p>
+        <h2>آپ کا اے آئی استاد</h2>
+        <p>صرف اردو میں رہنمائی</p>
       </div>
-      <span class="online">AI Teacher</span>
     </div>
 
     <div id="chatBox" class="chat-box">
       <div class="message ai">
-        السلام علیکم! میں آپ کا AI ٹیچر ہوں۔ اپنا مضمون منتخب کرکے سوال پوچھیں۔
+        السلام علیکم! میں آپ کا اردو میڈیم اے آئی استاد ہوں۔ اپنا سوال لکھیں یا مائیک سے بولیں۔
       </div>
     </div>
 
-    <textarea id="questionInput" placeholder="اپنا سوال یہاں لکھیں..."></textarea>
+    <textarea
+      id="questionInput"
+      placeholder="اپنا سوال یہاں اردو میں لکھیں..."
+      rows="3"
+    ></textarea>
 
-    <div class="chat-actions">
-      <button id="micBtn" class="secondary">🎙 بول کر سوال کریں</button>
-      <button id="sendBtn" class="primary">سوال بھیجیں ➤</button>
+    <div class="action-buttons">
+      <button id="micBtn" class="secondary-button">🎤 مائیک</button>
+      <button id="sendBtn" class="primary-button">سوال بھیجیں</button>
     </div>
-    <button id="speakBtn" class="secondary full">🔊 آخری جواب سنیں</button>
-    <p id="status" class="status"></p>
+
+    <button id="speakBtn" class="speak-button">🔊 جواب سنیں</button>
+
+    <p id="status" class="status-text">اپنا سوال لکھ کر بھیجیں۔</p>
   </section>
 
-  <section class="books-section">
-    <h2>📚 کتابیں اور مضامین</h2>
-    <p>منتخب جماعت اور گروپ کے مضامین یہاں دکھائے جائیں گے۔</p>
-    <div id="bookList" class="book-list"></div>
+  <section class="info-card">
+    <h3>اہم معلومات</h3>
+    <p>یہ ایپ اے آئی کی مدد سے تعلیمی سوالات کے جوابات تیار کرتی ہے۔ جوابات کو اپنی درسی کتاب سے بھی ضرور چیک کریں۔</p>
+    <p>یہاں ابھی مضامین کی فہرست موجود ہے، مکمل درسی کتابوں کا متن یا پی ڈی ایف شامل نہیں ہے۔</p>
   </section>
 
-  <section class="notice">
-    <b>نوٹ:</b> AI کے جوابات تعلیمی مدد کے لیے ہیں۔ امتحانی تیاری کے لیے اپنے بورڈ کی اصل کتاب سے بھی تصدیق کریں۔
-  </section>
 </main>
 
+<footer>
+  <p>© The Risen High School</p>
+  <p>Risen AI Learning Academy</p>
+</footer>
+
+<!-- سیٹنگز -->
 <div id="settingsModal" class="modal hidden">
   <div class="modal-content">
-    <button id="closeSettings" class="close">✕</button>
-    <h2>AI Settings</h2>
-    <label>Gemini API Key
-      <input id="apiKeyInput" type="password" placeholder="اپنی API Key درج کریں">
-    </label>
-    <label>AI Model
-      <input id="modelInput" value="gemini-2.5-flash">
-    </label>
-    <p class="small-note">Key صرف اسی براؤزر میں محفوظ ہوگی۔ یہ مکمل طور پر محفوظ طریقہ نہیں؛ مشترکہ یا عوامی ڈیوائس پر Key محفوظ نہ کریں۔</p>
-    <button id="saveSettings" class="primary full">محفوظ کریں</button>
-    <button id="clearKey" class="secondary full">API Key ختم کریں</button>
+    <button id="closeSettings" class="close-button">✖</button>
+
+    <h2>ایپ کی سیٹنگز</h2>
+
+    <label for="apiKeyInput">جیمنی اے پی آئی کی</label>
+    <input
+      id="apiKeyInput"
+      type="password"
+      placeholder="اپنی اے پی آئی کی درج کریں"
+      autocomplete="off"
+    >
+
+    <label for="modelInput">اے آئی ماڈل</label>
+    <input
+      id="modelInput"
+      type="text"
+      value="gemini-2.5-flash"
+      placeholder="gemini-2.5-flash"
+    >
+
+    <button id="saveSettings" class="primary-button full-button">
+      سیٹنگز محفوظ کریں
+    </button>
+
+    <button id="clearKey" class="danger-button full-button">
+      محفوظ شدہ اے پی آئی کی ختم کریں
+    </button>
+
+    <p class="settings-note">
+      نوٹ: اے پی آئی کی آپ کے اسی براؤزر میں محفوظ ہوتی ہے۔ اسے کسی دوسرے شخص کے ساتھ شیئر نہ کریں۔
+    </p>
   </div>
 </div>
-
-<footer>
-  <p>© The Risen High School | Risen AI Learning Academy</p>
-</footer>
 
 <script src="books.js"></script>
 <script src="script.js"></script>
